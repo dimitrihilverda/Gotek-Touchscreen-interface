@@ -1,0 +1,38 @@
+.KEY DEST/A,SRC
+.DEF SRC "LINUX:"
+; LinuxDump - kopieert alleen-lezen informatie over het Linux-systeem van
+; TheA1200 naar een map op de USB-stick. Schrijft NIETS op TheA1200 zelf.
+;
+; Voorwaarde: de Linux-root is in amiberry gekoppeld als LINUX: (alleen-lezen).
+; Gebruik (in een Shell):  Execute LinuxDump DEST=<stick>:
+; Voorbeeld:              Execute LinuxDump DEST=USB:
+FailAt 21
+MakeDir "<DEST>thea-probe"
+Echo "LinuxDump naar <DEST>thea-probe ..."
+; --- systeem en kernel -------------------------------------------------------
+Type >"<DEST>thea-probe/version.txt"    "<SRC>proc/version"
+Type >"<DEST>thea-probe/cmdline.txt"    "<SRC>proc/cmdline"
+Type >"<DEST>thea-probe/cpuinfo.txt"    "<SRC>proc/cpuinfo"
+Type >"<DEST>thea-probe/meminfo.txt"    "<SRC>proc/meminfo"
+Type >"<DEST>thea-probe/filesystems.txt" "<SRC>proc/filesystems"
+Type >"<DEST>thea-probe/modules.txt"    "<SRC>proc/modules"
+Type >"<DEST>thea-probe/mounts.txt"     "<SRC>proc/mounts"
+Type >"<DEST>thea-probe/partitions.txt" "<SRC>proc/partitions"
+Type >"<DEST>thea-probe/input.txt"      "<SRC>proc/bus/input/devices"
+Copy "<SRC>proc/config.gz" TO "<DEST>thea-probe/config.gz" QUIET
+Type >"<DEST>thea-probe/os-release.txt" "<SRC>etc/os-release"
+; --- mappen (alleen namen en groottes) ---------------------------------------
+List >"<DEST>thea-probe/ls-root.txt"    "<SRC>"
+List >"<DEST>thea-probe/ls-proc.txt"    "<SRC>proc"
+List >"<DEST>thea-probe/ls-etc.txt"     "<SRC>etc" ALL
+List >"<DEST>thea-probe/ls-opt.txt"     "<SRC>opt" ALL
+List >"<DEST>thea-probe/ls-usr-bin.txt" "<SRC>usr/bin"
+List >"<DEST>thea-probe/ls-modules.txt" "<SRC>lib/modules" ALL
+List >"<DEST>thea-probe/ls-media.txt"   "<SRC>media" ALL
+List >"<DEST>thea-probe/ls-mnt.txt"     "<SRC>mnt" ALL
+List >"<DEST>thea-probe/ls-run.txt"     "<SRC>run"
+List >"<DEST>thea-probe/ls-usb.txt"     "<SRC>sys/bus/usb/devices"
+List >"<DEST>thea-probe/ls-udc.txt"     "<SRC>sys/class/udc"
+List >"<DEST>thea-probe/ls-net.txt"     "<SRC>sys/class/net"
+List >"<DEST>thea-probe/ls-tty.txt"     "<SRC>sys/class/tty"
+Echo "Klaar. Lege bestanden zijn normaal: dat bestond niet of was niet leesbaar."
