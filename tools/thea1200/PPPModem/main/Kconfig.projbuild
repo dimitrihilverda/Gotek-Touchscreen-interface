@@ -1,0 +1,83 @@
+menu "OMEGA PPP Modem (THEA1200)"
+
+    choice THEA_TRANSPORT
+        prompt "Serial transport the THEA1200 talks PPP over"
+        default THEA_TRANSPORT_USB_JTAG
+        help
+            USB-Serial/JTAG: the S3's own USB-C port, as on the XIAO ESP32-S3,
+            the ESP32-S3 SuperMini and boards without a USB bridge chip. It
+            enumerates as CDC-ACM (303a:1001), which the THEA1200 kernel
+            supports. UART: a devkit whose USB-C goes through a bridge chip
+            such as the CH343 (the original thea1200_esp_wifi setup).
+
+        config THEA_TRANSPORT_USB_JTAG
+            bool "Native USB (USB-Serial/JTAG)"
+        config THEA_TRANSPORT_UART
+            bool "UART to an onboard USB bridge chip"
+    endchoice
+
+    config THEA_UART_NUM
+        int "PPP UART port number"
+        depends on THEA_TRANSPORT_UART
+        default 0
+        range 0 2
+
+    config THEA_UART_BAUD
+        int "PPP UART baud rate"
+        depends on THEA_TRANSPORT_UART
+        default 115200
+
+    config THEA_UART_TX_GPIO
+        int "PPP UART TX GPIO (-1 = leave pins unrouted)"
+        depends on THEA_TRANSPORT_UART
+        default 43
+
+    config THEA_UART_RX_GPIO
+        int "PPP UART RX GPIO (-1 = leave pins unrouted)"
+        depends on THEA_TRANSPORT_UART
+        default 44
+
+    config THEA_PPP_LOCAL_IP
+        string "PPP server (our) IPv4 address"
+        default "10.77.0.1"
+
+    config THEA_PPP_PEER_IP
+        string "PPP peer (THEA1200) IPv4 address"
+        default "10.77.0.2"
+
+    config THEA_PPP_DNS1
+        string "DNS server offered to peer (primary)"
+        default "1.1.1.1"
+
+    config THEA_PPP_DNS2
+        string "DNS server offered to peer (secondary)"
+        default "1.0.0.1"
+
+    config THEA_AP_SSID
+        string "Setup access point name"
+        default "OMEGA-Modem"
+
+    config THEA_AP_PASS
+        string "Setup access point password (8+ characters)"
+        default "gotek1234"
+
+    config THEA_WIFI_TX_DBM
+        int "Wi-Fi TX power in dBm"
+        range 2 20
+        default 15
+        help
+            15 dBm, like the Webby. Small boards with chip antennas brown out or
+            run hot at the 20 dBm maximum.
+
+    config THEA_LED_GPIO
+        int "Status LED GPIO (-1 = none)"
+        default 21
+        help
+            GPIO21 is the user LED of the XIAO ESP32-S3 (active low). On the
+            SuperMini it is a free pin, so driving it does no harm.
+
+    config THEA_LED_ACTIVE_LOW
+        bool "Status LED is active low"
+        default y
+
+endmenu

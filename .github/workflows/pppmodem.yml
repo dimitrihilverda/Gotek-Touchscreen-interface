@@ -1,0 +1,42 @@
+name: PPPModem (TheA1200 WiFi over native USB)
+
+# Builds tools/thea1200/PPPModem (ESP-IDF) for the ESP32-S3. One image serves
+# the XIAO ESP32-S3 and the ESP32-S3 SuperMini. Not part of the release.
+
+on:
+  push:
+    paths:
+      - 'tools/thea1200/PPPModem/**'
+      - '.github/workflows/pppmodem.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with ESP-IDF v6.0.1
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v6.0.1
+          target: esp32s3
+          path: tools/thea1200/PPPModem
+          command: idf.py build && idf.py merge-bin -o omega-ppp-modem-merged.bin
+
+      - name: Collect binaries
+        run: |
+          B=tools/thea1200/PPPModem/build
+          mkdir -p out
+          cp $B/omega-ppp-modem-merged.bin $B/omega_ppp_modem.bin \
+             $B/bootloader/bootloader.bin $B/partition_table/partition-table.bin \
+             $B/flash_args out/
+          ls -lah out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pppmodem-esp32s3
+          path: out/*
