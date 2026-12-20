@@ -20,6 +20,12 @@ Type >"<DEST>thea-probe/mounts.txt"     "<SRC>proc/mounts"
 Type >"<DEST>thea-probe/partitions.txt" "<SRC>proc/partitions"
 Type >"<DEST>thea-probe/input.txt"      "<SRC>proc/bus/input/devices"
 Copy "<SRC>proc/config.gz" TO "<DEST>thea-probe/config.gz" QUIET
+; --- wie is amiberry, en mag hij iets? (voor de vraag "kunnen we injecteren")
+Type >"<DEST>thea-probe/self-status.txt" "<SRC>proc/self/status"
+Type >"<DEST>thea-probe/self-cmdline.txt" "<SRC>proc/self/cmdline"
+Type >"<DEST>thea-probe/modules_disabled.txt" "<SRC>proc/sys/kernel/modules_disabled"
+Type >"<DEST>thea-probe/net-dev.txt"    "<SRC>proc/net/dev"
+Type >"<DEST>thea-probe/tty-drivers.txt" "<SRC>proc/tty/drivers"
 Type >"<DEST>thea-probe/os-release.txt" "<SRC>etc/os-release"
 ; --- mappen (alleen namen en groottes) ---------------------------------------
 List >"<DEST>thea-probe/ls-root.txt"    "<SRC>"
@@ -35,4 +41,5 @@ List >"<DEST>thea-probe/ls-usb.txt"     "<SRC>sys/bus/usb/devices"
 List >"<DEST>thea-probe/ls-udc.txt"     "<SRC>sys/class/udc"
 List >"<DEST>thea-probe/ls-net.txt"     "<SRC>sys/class/net"
 List >"<DEST>thea-probe/ls-tty.txt"     "<SRC>sys/class/tty"
+List >"<DEST>thea-probe/ls-sysmodule.txt" "<SRC>sys/module"
 Echo "Klaar. Lege bestanden zijn normaal: dat bestond niet of was niet leesbaar."
