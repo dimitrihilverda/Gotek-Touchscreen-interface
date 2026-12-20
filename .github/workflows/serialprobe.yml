@@ -1,0 +1,52 @@
+name: SerialProbe (TheA1200 route D test firmware)
+
+# Builds tools/thea1200/SerialProbe for the XIAO ESP32-S3 (Webby) and the
+# SuperMini whenever that sketch changes, and offers the .bin files as a
+# workflow artifact. Not part of the release: this is a bench probe.
+
+on:
+  push:
+    paths:
+      - 'tools/thea1200/SerialProbe/**'
+      - '.github/workflows/serialprobe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: xiao
+            fqbn: "esp32:esp32:esp32s3:PSRAM=opi,FlashSize=8M,PartitionScheme=min_spiffs,USBMode=default,CDCOnBoot=default"
+          - variant: supermini
+            fqbn: "esp32:esp32:esp32s3:PSRAM=enabled,FlashSize=4M,PartitionScheme=min_spiffs,USBMode=default,CDCOnBoot=default"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ESP32 board core
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls \
+            https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+
+      - name: Compile SerialProbe (${{ matrix.variant }})
+        run: |
+          mkdir -p build
+          arduino-cli compile --fqbn "${{ matrix.fqbn }}" --output-dir build \
+            tools/thea1200/SerialProbe
+          ls -lah build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serialprobe-${{ matrix.variant }}
+          path: build/*.bin
