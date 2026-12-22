@@ -1,0 +1,21 @@
+; MUI-Setup: install MUI 3.8 from Tools:MUI to Work:MUI
+; Start in a Shell with:  Execute Tools:MUI-Setup
+FailAt 21
+Echo "MUI kopieren naar Work:MUI ..."
+Copy Tools:MUI Work:MUI ALL CLONE QUIET
+Search >NIL: S:User-Startup "Assign MUI: Work:MUI" QUIET
+If WARN
+  Echo "S:User-Startup aanvullen ..."
+  Echo >>S:User-Startup ";BEGIN MUI"
+  Echo >>S:User-Startup "Assign MUI: Work:MUI"
+  Echo >>S:User-Startup "Assign ADD LIBS: MUI:Libs"
+  Echo >>S:User-Startup "Assign ADD LOCALE: MUI:Locale"
+  Echo >>S:User-Startup ";END MUI"
+Else
+  Echo "S:User-Startup had MUI al, overgeslagen."
+EndIf
+Assign MUI: Work:MUI
+Assign ADD LIBS: MUI:Libs
+Assign ADD LOCALE: MUI:Locale
+Version muimaster.library
+Echo "Klaar. MUI werkt nu al; na een herstart ook."

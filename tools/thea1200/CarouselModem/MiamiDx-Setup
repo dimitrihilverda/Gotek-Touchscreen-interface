@@ -1,0 +1,33 @@
+; MiamiDx-Setup: install MiamiDX 1.0c from Tools: to Work:MiamiDx
+; Start in a Shell with:  Execute Tools:MiamiDx-Setup
+FailAt 21
+Echo "MiamiDX kopieren naar Work:MiamiDx ..."
+If NOT EXISTS Work:MiamiDx
+  MakeDir Work:MiamiDx
+EndIf
+Copy Tools:MiamiDx/MiamiDx10_Install/main Work:MiamiDx ALL CLONE QUIET
+Copy Tools:MiamiDx/MiamiDx10_Install/MUI/#? Work:MiamiDx/Libs CLONE QUIET
+Copy Tools:MiamiDx/MiamiDx10_Install/main/Icons/Standard/MiamiDx.info Work:MiamiDx/MiamiDx.info CLONE QUIET
+If NOT EXISTS DEVS:Networks
+  MakeDir DEVS:Networks
+EndIf
+Copy Tools:MiamiDx/MiamiDx10_Install/main/SANA2/#? DEVS:Networks CLONE QUIET
+If NOT EXISTS ENV:MIAMI
+  MakeDir ENV:MIAMI
+EndIf
+If NOT EXISTS ENVARC:MIAMI
+  MakeDir ENVARC:MIAMI
+EndIf
+Search >NIL: S:User-Startup "Assign Miami: Work:MiamiDx" QUIET
+If WARN
+  Echo "S:User-Startup aanvullen ..."
+  Echo >>S:User-Startup ";BEGIN Miami"
+  Echo >>S:User-Startup "Assign Miami: Work:MiamiDx"
+  Echo >>S:User-Startup "Path Miami: ADD"
+  Echo >>S:User-Startup ";END Miami"
+Else
+  Echo "S:User-Startup had Miami al, overgeslagen."
+EndIf
+Assign Miami: Work:MiamiDx
+Path Miami: ADD
+Echo "Klaar. Start MiamiDX via Work:MiamiDx/MiamiDx (of typ: Run Miami:MiamiDx)"
