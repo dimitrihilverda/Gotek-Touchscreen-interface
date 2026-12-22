@@ -12,6 +12,12 @@ Op 22 december 2026 getest op een echte TheA1200: Workbench met internet via de
   carousel, en die `.cfg` wordt gebruikt (truc van
   [szkrawcz/thea1200-real-floppy](https://github.com/szkrawcz/thea1200-real-floppy)).
   `amiberry.open_gui=F10` maakt de GUI bereikbaar.
+- Ook als je `thea1200_system.vhd` start vanuit Media Access, wordt de `.uae` genegeerd.
+  Je krijgt dan een kale config: alleen System, geen Work, geen RTG (fout `uaegfx.card`)
+  en geen F10. Zonder de firmware aan te passen is er dus geen stock Workbench met
+  seriële poort.
+- Het item staat in Media Access (map Programs). Eigen tegels in de carousel kan de
+  stock firmware niet (handleiding 1.0.3: alleen de 25 ingebouwde games en de kaart Media Access).
 - De `.cfg` laadt de eigen Workbench-images van TheA1200 van de stick, zodat je dezelfde
   Workbench krijgt, maar met de seriële poort op `/dev/ttyACM0`.
 
@@ -23,8 +29,8 @@ Op 22 december 2026 getest op een echte TheA1200: Workbench met internet via de
                                       meldt de carousel "missing the THEA1200 WHDLoad package")
   thea1200_system.vhd                 maakt TheA1200 zelf aan bij de eerste Workbench-start
   thea1200_work.vhd
-  Programs/OMEGA Modem.adf            901120 nullen (niet bootbaar, dan boot hij van DH0)
-  Programs/OMEGA Modem.cfg            dit bestand
+  Programs/Workbench + Internet.adf           901120 nullen (niet bootbaar, dan boot hij van DH0)
+  Programs/Workbench + Internet.cfg           dit bestand
   Tools/MUI/ Tools/MiamiDx/           uitgepakt van Aminet (zie hieronder)
   Tools/MUI-Setup Tools/MiamiDx-Setup AmigaDOS-scripts uit deze map
 ```
