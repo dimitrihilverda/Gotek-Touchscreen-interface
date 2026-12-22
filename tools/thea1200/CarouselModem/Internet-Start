@@ -1,0 +1,13 @@
+; Internet-Start: start MiamiDX and go online (called from S:User-Startup)
+; Only when the stick is mounted as USB: (the "Workbench + Internet" item)
+FailAt 30
+Assign >NIL: USB: EXISTS
+If WARN
+  Quit
+EndIf
+Wait 5
+Echo >USB:internet-log.txt "Internet-Start"
+SYS:System/RexxMast >NIL:
+Stack 65536
+Run >NIL: <NIL: Miami:MiamiDx
+SYS:Rexxc/RX >>USB:internet-log.txt S:Internet-Online.rexx

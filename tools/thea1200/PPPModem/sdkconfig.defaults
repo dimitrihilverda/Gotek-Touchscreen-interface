@@ -1,0 +1,37 @@
+# OMEGA PPP Modem: build defaults.
+# PPP options follow the proven MiamiDX/pppd configuration of thea1200_esp_wifi.
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# --- Transport ---------------------------------------------------------------
+# PPP runs over the S3's built-in USB-Serial/JTAG (CDC-ACM, /dev/ttyACM0 on the
+# THEA1200). That port must carry nothing but PPP, so the console goes to UART0
+# (GPIO43/44, a free header pin pair on the XIAO and the SuperMini) and never
+# to USB.
+CONFIG_THEA_TRANSPORT_USB_JTAG=y
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# --- Partition table ---------------------------------------------------------
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# --- lwIP PPP server ---------------------------------------------------------
+CONFIG_LWIP_PPP_SUPPORT=y
+CONFIG_LWIP_PPP_SERVER_SUPPORT=y
+CONFIG_LWIP_PPP_PAP_SUPPORT=n
+CONFIG_LWIP_PPP_CHAP_SUPPORT=n
+CONFIG_LWIP_PPP_MSCHAP_SUPPORT=n
+CONFIG_LWIP_PPP_MPPE_SUPPORT=n
+CONFIG_LWIP_ENABLE_LCP_ECHO=y
+
+# --- Routing / NAPT ----------------------------------------------------------
+CONFIG_LWIP_IP_FORWARD=y
+CONFIG_LWIP_IPV4_NAPT=y
+
+# --- Web page ----------------------------------------------------------------
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+
+# --- Flash -------------------------------------------------------------------
+# 4 MB image: runs on the SuperMini (4 MB) and the XIAO (8 MB) alike.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
