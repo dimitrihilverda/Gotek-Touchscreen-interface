@@ -38,7 +38,10 @@ Op 22 december 2026 getest op een echte TheA1200: Workbench met internet via de
 - De stick hangt op `/tmp/mnt/usb0`. In Workbench is hij via de `.cfg` schijf `USB:`.
 - De VHD's zijn dynamische VHD's met een RDB: DH0 System (250 MB) en DH1 Work (1 GB), FFS.
 - Kickstart: `/usr/share/amiberry/kickstarts/kick40068_A1200.rom` (staat in TheA1200 zelf).
-- Snelheid: zonder `cpu_speed=max` en JIT (`cachesize`, `compfpu`) is Workbench erg traag.
+- Snelheid: zonder `cpu_speed=max` is Workbench erg traag.
+- JIT staat uit in het gewone item en aan in `Workbench + Internet (JIT)`. Met JIT aan
+  startte MiamiDX op TheA1200 niet meer (geen venster, geen melding). Dat JIT de oorzaak
+  is, is nog niet bewezen: in WinUAE start MiamiDX met en zonder JIT.
 
 ## MUI en MiamiDX
 
@@ -67,7 +70,34 @@ Valkuilen:
 - **Online** in het hoofdvenster werkt alleen op de vetgedrukte *GUI default*-interface.
   De eerste keer: pagina Interfaces → **Onl+GUI**.
 - DNS hoef je niet in te vullen: de modem geeft 1.1.1.1 en 1.0.0.1 mee via IPCP.
-- Bewaar de instellingen met **Settings → Save**.
+- Bewaar de instellingen met **Settings → Save as default**. Anders start MiamiDX de
+  volgende keer zonder *Null modem*: hij draait dan het belscript en blijft wachten op `CONNECT`.
+
+## Automatisch online
+
+`Internet-Start` en `Internet-Online.rexx` gaan naar `S:`. Zet onderaan `S:User-Startup`:
+
+```
+Run >NIL: <NIL: Execute S:Internet-Start
+```
+
+Het script start MiamiDX en stuurt `ONLINEGUI ppp0` naar de ARexx-poort `MIAMI.1`. Alleen
+`ONLINE` geeft rc 5, omdat er na het laden geen GUI-default is. `ONLINEGUI` geeft ook rc 5
+als het lukt; kijk dus naar `ISONLINE` (rc 1 = online). Het verslag staat in
+`USB:internet-log.txt`. `Connect` is een IconX-script om opnieuw te verbinden (de demo van
+MiamiDX verbreekt de verbinding na een uur).
+
+Getest in WinUAE 6 met kopieën van de VHD's en `slirp` als PPP-server, nog niet op TheA1200.
+
+## Programma's (OS 3.1)
+
+| Programma | Nodig | Getest in WinUAE |
+|---|---|---|
+| AWeb 3.5.09 + 3.5.091 | ClassAct 3.3, AmiSSL 5 | http werkt; https naar example.com gaf een handshake-fout |
+| AmiFTP | ClassAct 3.3, reqtools.library | start |
+| AmigaAMP 3.35 | AHI 4.18, asyncio, mpega | start; afspelen niet getest |
+
+Een WebDAV-client voor OS 3 (68k) is niet gevonden op Aminet.
 
 ## Controle
 

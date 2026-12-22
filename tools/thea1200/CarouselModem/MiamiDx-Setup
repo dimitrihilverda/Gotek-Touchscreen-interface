@@ -1,17 +1,17 @@
-; MiamiDx-Setup: install MiamiDX 1.0c from Tools: to Work:MiamiDx
-; Start in a Shell with:  Execute Tools:MiamiDx-Setup
+; MiamiDx-Setup: install MiamiDX 1.0c from USB:Tools/ to Work:MiamiDx
+; Start in a Shell with:  Execute USB:Tools/MiamiDx-Setup
 FailAt 21
 Echo "MiamiDX kopieren naar Work:MiamiDx ..."
 If NOT EXISTS Work:MiamiDx
   MakeDir Work:MiamiDx
 EndIf
-Copy Tools:MiamiDx/MiamiDx10_Install/main Work:MiamiDx ALL CLONE QUIET
-Copy Tools:MiamiDx/MiamiDx10_Install/MUI/#? Work:MiamiDx/Libs CLONE QUIET
-Copy Tools:MiamiDx/MiamiDx10_Install/main/Icons/Standard/MiamiDx.info Work:MiamiDx/MiamiDx.info CLONE QUIET
+Copy USB:Tools/MiamiDx/MiamiDx10_Install/main Work:MiamiDx ALL CLONE QUIET
+Copy USB:Tools/MiamiDx/MiamiDx10_Install/MUI/#? Work:MiamiDx/Libs CLONE QUIET
+Copy USB:Tools/MiamiDx/MiamiDx10_Install/main/Icons/Standard/MiamiDx.info Work:MiamiDx/MiamiDx.info CLONE QUIET
 If NOT EXISTS DEVS:Networks
   MakeDir DEVS:Networks
 EndIf
-Copy Tools:MiamiDx/MiamiDx10_Install/main/SANA2/#? DEVS:Networks CLONE QUIET
+Copy USB:Tools/MiamiDx/MiamiDx10_Install/main/SANA2/#? DEVS:Networks CLONE QUIET
 If NOT EXISTS ENV:MIAMI
   MakeDir ENV:MIAMI
 EndIf

@@ -1,0 +1,7 @@
+; Connect: double-click to go online again
+FailAt 30
+SYS:System/RexxMast >NIL:
+Stack 65536
+Run >NIL: <NIL: Miami:MiamiDx
+SYS:Rexxc/RX S:Internet-Online.rexx
+Wait 3

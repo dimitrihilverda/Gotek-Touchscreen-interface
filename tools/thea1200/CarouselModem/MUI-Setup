@@ -1,8 +1,8 @@
-; MUI-Setup: install MUI 3.8 from Tools:MUI to Work:MUI
-; Start in a Shell with:  Execute Tools:MUI-Setup
+; MUI-Setup: install MUI 3.8 from USB:Tools/MUI to Work:MUI
+; Start in a Shell with:  Execute USB:Tools/MUI-Setup
 FailAt 21
 Echo "MUI kopieren naar Work:MUI ..."
-Copy Tools:MUI Work:MUI ALL CLONE QUIET
+Copy USB:Tools/MUI Work:MUI ALL CLONE QUIET
 Search >NIL: S:User-Startup "Assign MUI: Work:MUI" QUIET
 If WARN
   Echo "S:User-Startup aanvullen ..."
